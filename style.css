@@ -1,0 +1,519 @@
+:root {
+  --md-primary:           #6750a4;
+  --md-primary-hover:     #5b4397;
+  --md-primary-container: #eaddff;
+  --md-on-primary:        #ffffff;
+  --md-surface:           #fffbfe;
+  --md-background:        #f4eeff;
+  --md-on-surface:        #1c1b1f;
+  --md-on-surface-var:    #49454f;
+  --md-outline:           #79747e;
+  --md-outline-var:       #cac4d0;
+  --md-error:             #b3261e;
+
+  --priority-high-bg:   #fce4ec;
+  --priority-high-fg:   #b71c1c;
+  --priority-mid-bg:    #fff8e1;
+  --priority-mid-fg:    #e65100;
+  --priority-low-bg:    #e8f5e9;
+  --priority-low-fg:    #1b5e20;
+
+  --elev-1: 0 1px 2px rgba(0, 0, 0, .3), 0 1px 3px 1px rgba(0, 0, 0, .15);
+  --elev-2: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 6px 2px rgba(0, 0, 0, .15);
+  --elev-3: 0 4px 8px 3px rgba(0, 0, 0, .15), 0 1px 3px rgba(0, 0, 0, .3);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: var(--md-background);
+  color: var(--md-on-surface);
+  min-height: 100vh;
+}
+
+/* ── AppBar ──────────────────────────────────────────── */
+.app-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 64px;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+  box-shadow: var(--elev-2);
+  z-index: 100;
+}
+
+.app-bar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.app-bar__icon { font-size: 1.75rem; opacity: .9; }
+
+.app-bar__title {
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: .0125em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-bar__user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.user-label {
+  font-size: .9rem;
+  opacity: .9;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* AppBar 내부의 텍스트 버튼은 흰색으로 (기본 .btn--text 가 primary 색이라 동색 충돌 방지) */
+.app-bar__user .btn--text {
+  color: var(--md-on-primary);
+  border: 1px solid rgba(255, 255, 255, .35);
+}
+.app-bar__user .btn--text:hover {
+  background: rgba(255, 255, 255, .12);
+  border-color: rgba(255, 255, 255, .6);
+}
+.app-bar__user .btn--text:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+@media (max-width: 480px) {
+  .app-bar { padding: 0 12px; }
+  .app-bar__title { font-size: 1.1rem; }
+  .user-label { display: none; }
+  .app-bar__user .btn--text { padding: 6px 10px; font-size: .85rem; }
+}
+
+/* ── Main ────────────────────────────────────────────── */
+.main-content {
+  margin-top: 64px;
+  padding: 16px 16px 100px;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.empty-msg {
+  color: var(--md-on-surface-var);
+  text-align: center;
+  padding: 48px 16px;
+  font-size: .95rem;
+}
+
+/* ── Todo list & cards ───────────────────────────────── */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.todo-item {
+  background: var(--md-surface);
+  border-radius: 12px;
+  box-shadow: var(--elev-1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  transition: opacity .15s, box-shadow .15s, border-color .15s;
+  border: 2px solid transparent;
+  cursor: default;
+}
+
+.todo-item.done .todo-text {
+  text-decoration: line-through;
+  color: var(--md-on-surface-var);
+}
+
+.todo-item.dragging {
+  opacity: .4;
+  box-shadow: var(--elev-3);
+}
+
+.todo-item.drag-over-top    { border-top-color:    var(--md-primary); }
+.todo-item.drag-over-bottom { border-bottom-color: var(--md-primary); }
+
+.drag-handle {
+  color: var(--md-outline);
+  cursor: grab;
+  font-size: 1.1rem;
+  user-select: none;
+  padding: 0 2px;
+}
+.drag-handle:active { cursor: grabbing; }
+
+.todo-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--md-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.priority-badge {
+  font-size: .75rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.priority-badge.high   { background: var(--priority-high-bg); color: var(--priority-high-fg); }
+.priority-badge.medium { background: var(--priority-mid-bg);  color: var(--priority-mid-fg); }
+.priority-badge.low    { background: var(--priority-low-bg);  color: var(--priority-low-fg); }
+
+.todo-text {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+  font-size: 1rem;
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: var(--md-on-surface-var);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s, color .15s;
+}
+.delete-btn:hover {
+  background: rgba(179, 38, 30, .08);
+  color: var(--md-error);
+}
+.delete-btn .material-icons { font-size: 1.25rem; }
+
+/* ── FAB ─────────────────────────────────────────────── */
+.fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  border: none;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  box-shadow: var(--elev-3);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s, transform .15s;
+  z-index: 90;
+}
+.fab:hover  { background: var(--md-primary-hover); }
+.fab:active { transform: scale(.96); }
+.fab .material-icons { font-size: 1.5rem; }
+
+/* ── Dialog ──────────────────────────────────────────── */
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 200;
+  animation: overlay-in .2s ease-out;
+}
+
+/* 범용 hidden 유틸 — 어떤 요소든 이 클래스만 붙이면 숨겨진다 (.dialog-overlay 포함) */
+.hidden { display: none !important; }
+
+.dialog {
+  background: var(--md-surface);
+  width: 100%;
+  max-width: 520px;
+  border-radius: 28px 28px 0 0;
+  padding: 24px;
+  box-shadow: var(--elev-3);
+  animation: sheet-up .25s ease-out;
+}
+
+.dialog__title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+  color: var(--md-on-surface);
+}
+
+.dialog__content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+/* Text field (filled style) */
+.text-field { position: relative; }
+
+.text-field__input {
+  width: 100%;
+  padding: 22px 12px 8px;
+  border: 1px solid var(--md-outline);
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  color: var(--md-on-surface);
+  outline: none;
+  transition: border-color .15s;
+}
+.text-field__input:focus { border-color: var(--md-primary); border-width: 2px; padding: 21px 11px 7px; }
+
+.text-field__label {
+  position: absolute;
+  left: 12px;
+  top: 14px;
+  color: var(--md-on-surface-var);
+  pointer-events: none;
+  transition: transform .15s, color .15s, font-size .15s;
+  background: var(--md-surface);
+  padding: 0 4px;
+}
+.text-field__input:focus + .text-field__label,
+.text-field__input:not(:placeholder-shown) + .text-field__label {
+  transform: translateY(-22px) scale(.85);
+  color: var(--md-primary);
+}
+
+/* Chips */
+.chip-label {
+  font-size: .85rem;
+  color: var(--md-on-surface-var);
+  margin-bottom: -4px;
+}
+
+.chip-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  font: inherit;
+  font-size: .85rem;
+  border: 1px solid var(--md-outline-var);
+  background: transparent;
+  color: var(--md-on-surface);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.chip.selected {
+  background: var(--md-primary-container);
+  border-color: var(--md-primary);
+  color: var(--md-primary);
+}
+.chip--high.selected    { background: var(--priority-high-bg); border-color: var(--priority-high-fg); color: var(--priority-high-fg); }
+.chip--medium.selected  { background: var(--priority-mid-bg);  border-color: var(--priority-mid-fg);  color: var(--priority-mid-fg); }
+.chip--low.selected     { background: var(--priority-low-bg);  border-color: var(--priority-low-fg);  color: var(--priority-low-fg); }
+
+/* Buttons */
+.btn {
+  font: inherit;
+  font-weight: 500;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.btn--text {
+  background: transparent;
+  color: var(--md-primary);
+}
+.btn--text:hover { background: rgba(103, 80, 164, .08); }
+
+.btn--contained {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+.btn--contained:hover { background: var(--md-primary-hover); }
+
+/* ── Desktop (centered popup) ────────────────────────── */
+@media (min-width: 600px) {
+  .dialog-overlay { align-items: center; }
+  .dialog {
+    border-radius: 28px;
+    max-width: 480px;
+    animation: fade-in .2s ease-out;
+  }
+}
+
+/* ── OAuth buttons (account dialog) ──────────────────── */
+.oauth-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.oauth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 500;
+  padding: 10px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, opacity .15s;
+}
+.oauth-btn:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.oauth-btn--google {
+  background: var(--md-surface);
+  color: #1f1f1f;
+  border: 1px solid var(--md-outline-var);
+}
+.oauth-btn--google:hover {
+  background: #f7f3fb;
+  border-color: var(--md-outline);
+}
+
+.oauth-btn--github {
+  background: #24292f;
+  color: #ffffff;
+  border: 1px solid #24292f;
+}
+.oauth-btn--github:hover {
+  background: #34393f;
+}
+
+.oauth-btn__icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border-radius: 50%;
+  font-size: .9rem;
+}
+.oauth-btn__icon--google {
+  background: conic-gradient(from -45deg, #ea4335 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0);
+  color: #fff;
+}
+.oauth-btn__icon--github {
+  background: transparent;
+  color: inherit;
+  font-size: 1.2rem;
+}
+
+.oauth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--md-on-surface-var);
+  font-size: .8rem;
+  margin: 8px 0 16px;
+}
+.oauth-divider::before,
+.oauth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--md-outline-var);
+}
+
+/* ── Tabs (account dialog) ───────────────────────────── */
+.tab-bar {
+  display: flex;
+  border-bottom: 1px solid var(--md-outline-var);
+  margin-bottom: 16px;
+}
+
+.tab {
+  flex: 1;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 500;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--md-on-surface-var);
+  padding: 12px 0;
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+  margin-bottom: -1px;
+}
+.tab:hover { color: var(--md-on-surface); }
+.tab.active {
+  color: var(--md-primary);
+  border-bottom-color: var(--md-primary);
+}
+
+.dialog__error {
+  color: var(--md-error);
+  font-size: .85rem;
+  background: rgba(179, 38, 30, .08);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 4px;
+}
+
+.confirm-pending {
+  text-align: center;
+  padding: 24px 8px 8px;
+}
+.confirm-pending__icon {
+  font-size: 3rem;
+  color: var(--md-primary);
+  margin-bottom: 12px;
+}
+.confirm-pending__title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.confirm-pending__body {
+  font-size: .9rem;
+  color: var(--md-on-surface-var);
+  line-height: 1.5;
+}
+
+/* ── Animations ──────────────────────────────────────── */
+@keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-up   { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes fade-in    { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }

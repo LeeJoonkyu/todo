@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>할 일 목록</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-bar">
+    <div class="app-bar__brand">
+      <span class="material-icons app-bar__icon">check_circle</span>
+      <h1 class="app-bar__title">할 일 목록</h1>
+    </div>
+    <div class="app-bar__user" id="user-area">
+      <span class="user-label" id="user-label">익명</span>
+      <button type="button" class="btn btn--text btn--on-primary" id="account-btn">계정 만들기 / 로그인</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <ul id="todo-list" class="todo-list"></ul>
+  </main>
+
+  <button id="fab" class="fab" type="button" aria-label="할 일 추가">
+    <span class="material-icons">add</span>
+  </button>
+
+  <div id="dialog-overlay" class="dialog-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+    <div class="dialog">
+      <h2 id="dialog-title" class="dialog__title">새 할 일</h2>
+      <div class="dialog__content">
+        <div class="text-field">
+          <input type="text" id="todo-input" class="text-field__input" placeholder=" " autocomplete="off">
+          <label class="text-field__label" for="todo-input">할 일을 입력하세요</label>
+        </div>
+        <p class="chip-label">우선순위</p>
+        <div class="chip-group" id="priority-chips">
+          <button type="button" class="chip chip--high"   data-value="high">높음</button>
+          <button type="button" class="chip chip--medium selected" data-value="medium">중간</button>
+          <button type="button" class="chip chip--low"    data-value="low">낮음</button>
+        </div>
+      </div>
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--text" id="cancel-btn">취소</button>
+        <button type="button" class="btn btn--contained" id="add-btn">추가</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="account-overlay" class="dialog-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="account-dialog-title">
+    <div class="dialog">
+      <h2 id="account-dialog-title" class="dialog__title">계정</h2>
+
+      <div class="oauth-buttons">
+        <button type="button" class="oauth-btn oauth-btn--google" id="oauth-google">
+          <span class="oauth-btn__icon oauth-btn__icon--google" aria-hidden="true">G</span>
+          <span>Continue with Google</span>
+        </button>
+        <button type="button" class="oauth-btn oauth-btn--github" id="oauth-github">
+          <span class="oauth-btn__icon oauth-btn__icon--github material-icons" aria-hidden="true">code</span>
+          <span>Continue with GitHub</span>
+        </button>
+      </div>
+
+      <div class="oauth-divider"><span>또는 이메일로</span></div>
+
+      <div class="tab-bar" id="account-tabs">
+        <button type="button" class="tab active" data-mode="login">로그인</button>
+        <button type="button" class="tab" data-mode="signup">회원가입</button>
+      </div>
+
+      <div class="dialog__content" id="account-form">
+        <div class="text-field">
+          <input type="email" id="account-email" class="text-field__input" placeholder=" " autocomplete="email">
+          <label class="text-field__label" for="account-email">이메일</label>
+        </div>
+        <div class="text-field">
+          <input type="password" id="account-password" class="text-field__input" placeholder=" " autocomplete="current-password" minlength="6">
+          <label class="text-field__label" for="account-password">비밀번호 (6자 이상)</label>
+        </div>
+        <p class="dialog__error hidden" id="account-error"></p>
+      </div>
+
+      <div class="confirm-pending hidden" id="confirm-pending">
+        <span class="material-icons confirm-pending__icon">mark_email_read</span>
+        <p class="confirm-pending__title">확인 메일 발송 요청 완료</p>
+        <p class="confirm-pending__body" id="confirm-pending-body">이메일 받은편지함을 확인해 주세요.</p>
+      </div>
+
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--text" id="account-cancel-btn">닫기</button>
+        <button type="button" class="btn btn--contained" id="account-submit-btn">로그인</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
